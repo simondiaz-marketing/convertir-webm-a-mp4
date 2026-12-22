@@ -60,5 +60,7 @@ ISCC.exe installer\convertir-a-mp4.iss
 
 ### Pendientes / notas
 
-- Repositorio publicado en GitHub (privado) como `simondiaz-marketing/convertir-webm-a-mp4`, rama `main`. El instalador queda en `installer\Output\`, ignorado por `.gitignore`, para publicarlo como asset cuando exista una Release.
+- Repositorio publicado en GitHub (privado) como `simondiaz-marketing/convertir-webm-a-mp4`, rama `main`.
+- Release `v1.0.0` publicada con el instalador y `SHA256SUMS.txt` como assets:
+  https://github.com/simondiaz-marketing/convertir-webm-a-mp4/releases/tag/v1.0.0
 - El instalador y el ejecutable no están firmados digitalmente; Windows SmartScreen puede mostrar un aviso en la primera ejecución (documentado en el README).
