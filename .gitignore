@@ -1,0 +1,44 @@
+# Entorno virtual
+.venv/
+venv/
+
+# Pruebas y caches de Python
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Empaquetado con PyInstaller (se regenera; el .spec del proyecto sí se publica)
+build/
+dist/
+*.spec
+!convertir-a-mp4.spec
+
+# Instalador generado: se publica como asset de la Release, no dentro del código
+installer/Output/
+*.exe
+
+# Binarios de FFmpeg para empaquetar: se colocan en bin/ y no se versionan.
+# La build usada se indica en el README y en THIRD_PARTY_NOTICES.md.
+ffmpeg.exe
+ffprobe.exe
+
+# Datos locales y registros
+*.log
+*.log.old
+*.part
+
+# Video de prueba local
+captura.mp4
+
+# Secretos y variables de entorno
+.env
+.env.*
+
+# Editores, sistema y archivos locales que no deben publicarse
+.vscode/
+.idea/
+*.lnk
+nul
+.DS_Store
+Thumbs.db
