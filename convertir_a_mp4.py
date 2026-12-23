@@ -14,7 +14,8 @@ from tkinter import filedialog, messagebox, simpledialog, ttk
 from tkinterdnd2 import DND_FILES, TkinterDnD
 
 
-EXTENSIONES_VIDEO = {".webm", ".mkv", ".mov", ".avi", ".mp4", ".m4v", ".flv", ".wmv", ".ts"}
+EXTENSIONES_VIDEO = (".webm", ".mkv", ".mov", ".avi", ".mp4", ".m4v", ".flv", ".wmv", ".ts")
+NOMBRE_LOG_ERRORES = "convertidor-de-video-a-mp4-errores.log"
 
 # Paleta tomada de la identidad visual de Descargador de video.
 FONDO = "#111317"
@@ -252,9 +253,9 @@ def duracion(ruta):
 class Convertidor(TkinterDnD.Tk):
     def __init__(self, archivos_iniciales=()):
         super().__init__()
-        self.title("Convertidor a MP4")
-        self.geometry("800x520")
-        self.minsize(660, 430)
+        self.title("Convertidor de video a MP4")
+        self.geometry("860x640")
+        self.minsize(740, 620)
         aplicar_estilo(self)
         try:
             self.iconbitmap(str(ruta_recurso("assets", "icon.ico")))
@@ -277,10 +278,16 @@ class Convertidor(TkinterDnD.Tk):
     def _crear_interfaz(self):
         marco = ttk.Frame(self, padding=12)
         marco.pack(fill="both", expand=True)
+        formatos_admitidos = " · ".join(extension[1:].upper() for extension in EXTENSIONES_VIDEO)
         self.zona = tk.Label(
-            marco, text="Arrastrá uno o más videos aquí\n(o elegí archivos con el botón)",
+            marco,
+            text=(
+                "Arrastrá uno o más videos aquí (o elegí archivos con el botón)\n"
+                f"Formatos admitidos: {formatos_admitidos}\n"
+                "Salida: MP4 (video H.264 + audio AAC)"
+            ),
             bg=CAMPO, fg=TENUE, relief="flat", bd=0, highlightthickness=1,
-            highlightbackground=BORDE, highlightcolor=MORADO, padx=12, pady=18,
+            highlightbackground=BORDE, highlightcolor=MORADO, padx=12, pady=14,
             font=("Segoe UI", 11), cursor="hand2",
         )
         self.zona.pack(fill="x")
@@ -412,7 +419,11 @@ class Convertidor(TkinterDnD.Tk):
         self.agregar_archivos(self.tk.splitlist(evento.data))
 
     def _elegir(self):
-        self.agregar_archivos(filedialog.askopenfilenames(title="Elegir videos"))
+        tipos = [
+            ("Videos admitidos", " ".join("*" + extension for extension in EXTENSIONES_VIDEO)),
+            ("Todos los archivos", "*.*"),
+        ]
+        self.agregar_archivos(filedialog.askopenfilenames(title="Elegir videos", filetypes=tipos))
 
     def _elegir_carpeta(self):
         carpeta = filedialog.askdirectory(title="Elegir carpeta de destino", parent=self)
@@ -575,7 +586,7 @@ class Convertidor(TkinterDnD.Tk):
             return False, str(error)
 
     def _registrar_error(self, item, detalle):
-        ruta = os.path.join(os.path.dirname(item["ruta"]), "convertidor-mp4-errores.log")
+        ruta = os.path.join(os.path.dirname(item["ruta"]), NOMBRE_LOG_ERRORES)
         with open(ruta, "a", encoding="utf-8") as archivo:
             archivo.write(f"\n[{datetime.now():%Y-%m-%d %H:%M:%S}] {item['ruta']}\n{detalle}\n")
 
@@ -606,7 +617,7 @@ class Convertidor(TkinterDnD.Tk):
                     self.en_proceso = False
                     self.boton_convertir.configure(state="normal")
                     self.estado.configure(text="Cola finalizada.", style="Estado.TLabel")
-                    messagebox.showinfo("Conversión finalizada", "La cola terminó. Los errores, si hubo, están en convertidor-mp4-errores.log junto al video.")
+                    messagebox.showinfo("Conversión finalizada", f"La cola terminó. Los errores, si hubo, están en {NOMBRE_LOG_ERRORES} junto al video.")
         except queue.Empty:
             pass
         if not self._cerrando:

@@ -1,15 +1,15 @@
 # -*- mode: python ; coding: utf-8 -*-
-# PyInstaller (--onedir) para Convertidor a MP4.
+# PyInstaller (--onedir) para Convertidor de video a MP4.
 #
 # Compilación:
 #   pyinstaller --noconfirm --clean convertir-a-mp4.spec
 # Salida:
-#   dist/convertir-a-mp4/convertir-a-mp4.exe
+#   dist/convertidor-de-video-a-mp4/convertidor-de-video-a-mp4.exe
 from pathlib import Path
 import shutil
 
 # --- Datos del proyecto -----------------------------------------------------
-APP_NAME = 'convertir-a-mp4'
+APP_NAME = 'convertidor-de-video-a-mp4'
 ENTRY_POINT = 'convertir_a_mp4.py'
 ICON = 'assets/icon.ico'
 

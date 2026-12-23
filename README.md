@@ -1,16 +1,17 @@
-# Convertidor a MP4
+# Convertidor de video a MP4
 
 Aplicación de escritorio local para convertir videos a **MP4** con FFmpeg. Interfaz gráfica en Python + Tkinter con tema oscuro, arrastrar y soltar, cola de conversión y selección de carpeta de destino.
 
-Versión actual: **1.0.0**
+Versión actual: **1.1.0**
 
-![Interfaz de Convertidor a MP4](docs/interfaz.png)
+![Interfaz de Convertidor de video a MP4](docs/interfaz.png)
 
 ## Características
 
 - Conversión a MP4 (H.264 + AAC) mediante FFmpeg.
 - FFmpeg y FFprobe incluidos en el instalador (no hace falta instalarlos aparte).
 - Arrastrar y soltar archivos o agregarlos con el botón.
+- Formatos admitidos indicados en la interfaz: WEBM, MKV, MOV, AVI, MP4, M4V, FLV, WMV y TS.
 - Cola de conversión con estado por archivo.
 - Progreso real del archivo actual y de la cola.
 - Opción para elegir la carpeta de destino o guardar junto al original.
@@ -18,13 +19,13 @@ Versión actual: **1.0.0**
 - Aviso antes de sobrescribir un archivo existente.
 - Pregunta si se desea borrar el video original al finalizar.
 - Confirmación antes de cerrar la app si hay una conversión en curso.
-- Registro de errores en `convertidor-mp4-errores.log`, junto al video original.
+- Registro de errores en `convertidor-de-video-a-mp4-errores.log`, junto al video original.
 - Interfaz con identidad visual oscura (fondo `#111317`, acentos morados `#7d5fff`, progreso verde `#17b67e`).
 
 ## Instalación
 
-1. Ejecutar `convertir-a-mp4-Setup.exe` (instalador generado con Inno Setup).
-2. Seguir el asistente. La instalación es **por usuario** (no pide administrador) y se hace en `%LOCALAPPDATA%\Programs\Convertidor a MP4`.
+1. Ejecutar `convertidor-de-video-a-mp4-Setup.exe` (instalador generado con Inno Setup).
+2. Seguir el asistente. La instalación es **por usuario** (no pide administrador) y se hace en `%LOCALAPPDATA%\Programs\Convertidor de video a MP4`.
 3. Se crean accesos directos en el menú Inicio y, opcionalmente, en el escritorio.
 4. Al finalizar se puede abrir la aplicación desde el acceso directo.
 
@@ -60,7 +61,7 @@ pip install -r requirements.txt
 
 ### Aplicación instalada
 
-Abrir **Convertidor a MP4** desde el menú Inicio o el escritorio.
+Abrir **Convertidor de video a MP4** desde el menú Inicio o el escritorio.
 
 ### Desde el código fuente
 
@@ -86,7 +87,7 @@ También se puede usar `convertir-a-mp4.bat`, que ejecuta el script con `py` o `
 
 ## Datos del usuario
 
-La aplicación no guarda configuración, historial ni descargas. Únicamente, si falla una conversión, escribe el detalle en `convertidor-mp4-errores.log` en la misma carpeta del video original. El instalador no crea datos de usuario fuera de la carpeta de instalación.
+La aplicación no guarda configuración, historial ni descargas. Únicamente, si falla una conversión, escribe el detalle en `convertidor-de-video-a-mp4-errores.log` en la misma carpeta del video original. El instalador no crea datos de usuario fuera de la carpeta de instalación.
 
 ## Estructura del proyecto
 
@@ -119,7 +120,7 @@ docs/
   build_log.md           Registro de compilación y verificación
   interfaz.png           Captura de la interfaz de la aplicación
 dist/
-  convertir-a-mp4/       Salida de PyInstaller (no se versiona)
+  convertidor-de-video-a-mp4/   Salida de PyInstaller (no se versiona)
 ```
 
 ## Compilación
@@ -140,7 +141,7 @@ Generar el ejecutable (--onedir):
 pyinstaller --noconfirm --clean convertir-a-mp4.spec
 ```
 
-El resultado queda en `dist\convertir-a-mp4\convertir-a-mp4.exe`, junto con `_internal\`, `bin\`, `licenses\` y los avisos legales.
+El resultado queda en `dist\convertidor-de-video-a-mp4\convertidor-de-video-a-mp4.exe`, junto con `_internal\`, `bin\`, `licenses\` y los avisos legales.
 
 Generar el instalador:
 
@@ -148,7 +149,7 @@ Generar el instalador:
 "C:\Users\<usuario>\AppData\Local\Programs\Inno Setup 6\ISCC.exe" installer\convertir-a-mp4.iss
 ```
 
-El instalador queda en `installer\Output\convertir-a-mp4-Setup.exe`. No se versiona en Git; se publica como asset de la Release junto con su SHA-256.
+El instalador queda en `installer\Output\convertidor-de-video-a-mp4-Setup.exe`. No se versiona en Git; se publica como asset de la Release junto con su SHA-256.
 
 ## Licencias
 

@@ -1,5 +1,37 @@
 # Registro de compilación y empaquetado
 
+## 2026-12-22 — Convertidor de video a MP4 1.1.0 (renombrado y multiformatos)
+
+- Nombre visible actualizado a **Convertidor de video a MP4** en el título de la ventana, el instalador, los accesos directos, el README y la documentación.
+- Ejecutable y artefactos renombrados en `.spec` e `.iss` a `convertidor-de-video-a-mp4.exe` y `convertidor-de-video-a-mp4-Setup.exe`.
+- La interfaz muestra en la zona de arrastre los formatos admitidos (WEBM · MKV · MOV · AVI · MP4 · M4V · FLV · WMV · TS) y la salida (MP4 con video H.264 y audio AAC). El diálogo de archivos filtra por esos formatos.
+- Registro de errores renombrado a `convertidor-de-video-a-mp4-errores.log`.
+- Captura `docs/interfaz.png` actualizada.
+
+### Compilación
+
+- Versión `1.1.0` sincronizada en README e instalador; se conserva el `AppId` estable del instalador para actualizar instalaciones anteriores.
+- Python 3.14.11, PyInstaller 6.22.3, Inno Setup 6.7.4 y Gitleaks 8.30.1.
+- Comandos:
+  ```bash
+  python -m PyInstaller --noconfirm --clean convertir-a-mp4.spec
+  ISCC.exe installer\convertir-a-mp4.iss
+  ```
+- `dist\convertidor-de-video-a-mp4\` — 237 MB (incluye `bin\ffmpeg.exe`, `bin\ffprobe.exe`, `licenses\` y avisos legales).
+- `installer\Output\convertidor-de-video-a-mp4-Setup.exe` — 70 557 480 bytes (67,3 MB).
+- SHA-256 del instalador:
+  `fc677496b50f1db1859f63a2047670b863285d146f4b799f67bbeed2e59e872b`
+
+### Verificación aislada (carpeta temporal en `%LOCALAPPDATA%\Temp\opencode`)
+
+1. **Ejecutable portátil copiado aislado**: arrancó con el entorno redirigido y permaneció abierto; no creó archivos junto al `.exe`.
+2. **Instalación silenciosa** (`/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /DIR=<temporal> /TASKS=desktopicon`): código 0; se instalaron `convertidor-de-video-a-mp4.exe`, `unins000.exe`, `_internal\`, `bin\`, `licenses\`, `LICENSE`, `README.md` y `THIRD_PARTY_NOTICES.md`. `ffmpeg.exe -version` y `ffprobe.exe -version` devolvieron código 0 (FFmpeg/FFprobe 9.1). Se crearon accesos directos en menú Inicio y escritorio.
+3. **App instalada**: arrancó con el entorno redirigido, permaneció abierta y no creó datos en la carpeta de instalación.
+4. **Desinstalación silenciosa** (`unins000.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART`): código 0; se eliminaron carpeta de instalación y accesos directos; un archivo de datos temporales del usuario quedó intacto.
+5. Carpeta temporal eliminada; los datos reales del usuario no se tocaron.
+6. **Gitleaks** (`gitleaks detect --source . --no-git --redact --verbose`): sin hallazgos.
+- Pendiente: commit/push y publicación de la nueva Release, solo con confirmación explícita.
+
 ## 2026-12-22 — Convertidor a MP4 1.0.0
 
 ### Decisiones confirmadas con el usuario
