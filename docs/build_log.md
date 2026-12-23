@@ -30,6 +30,7 @@
 4. **Desinstalación silenciosa** (`unins000.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART`): código 0; se eliminaron carpeta de instalación y accesos directos; un archivo de datos temporales del usuario quedó intacto.
 5. Carpeta temporal eliminada; los datos reales del usuario no se tocaron.
 6. **Gitleaks** (`gitleaks detect --source . --no-git --redact --verbose`): sin hallazgos.
+- 2026-12-23: repositorio renombrado en GitHub a `simondiaz-marketing/convertidor-de-video-a-mp4` (GitHub redirige la URL anterior) y remoto local actualizado.
 - Pendiente: commit/push y publicación de la nueva Release, solo con confirmación explícita.
 
 ## 2026-12-22 — Convertidor a MP4 1.0.0
@@ -53,7 +54,7 @@
 | Publicador | Simón Diaz |
 | FFmpeg incluido | `9.1-essentials_build-www.gyan.dev` (GPLv3) |
 | Datos de usuario | Sin configuración ni historial; solo `convertidor-mp4-errores.log` junto al video si falla una conversión |
-| Repositorio | GitHub privado: https://github.com/simondiaz-marketing/convertir-webm-a-mp4 |
+| Repositorio | GitHub privado: https://github.com/simondiaz-marketing/convertidor-de-video-a-mp4 (renombrado el 2026-12-23; antes `convertir-webm-a-mp4`) |
 
 ### Adaptaciones al código
 
@@ -92,7 +93,7 @@ ISCC.exe installer\convertir-a-mp4.iss
 
 ### Pendientes / notas
 
-- Repositorio publicado en GitHub (privado) como `simondiaz-marketing/convertir-webm-a-mp4`, rama `main`.
+- Repositorio publicado en GitHub (privado) como `simondiaz-marketing/convertidor-de-video-a-mp4`, rama `main`.
 - Release `v1.0.0` publicada con el instalador y `SHA256SUMS.txt` como assets:
-  https://github.com/simondiaz-marketing/convertir-webm-a-mp4/releases/tag/v1.0.0
+  https://github.com/simondiaz-marketing/convertidor-de-video-a-mp4/releases/tag/v1.0.0
 - El instalador y el ejecutable no están firmados digitalmente; Windows SmartScreen puede mostrar un aviso en la primera ejecución (documentado en el README).
